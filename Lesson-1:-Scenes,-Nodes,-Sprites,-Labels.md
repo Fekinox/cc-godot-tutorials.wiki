@@ -94,6 +94,8 @@ With that out of the way, let's run our project. Click the Play button at the to
 
 ![finished](https://i.imgur.com/oSYMpif.png)
 
+That's all! Next tutorial we will start to add some interactivity to our games, and begin to work with Godot scripting.
+
 ## <a name="homework">Homework</a>
 
 Not much for this one. Follow along with the tutorial and post a screenshot of the finished work.
