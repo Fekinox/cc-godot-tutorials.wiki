@@ -5,7 +5,7 @@
   * [Word Wrap](#wrap)
   * [Transform Inheritance](#inheritance)
 
-## <a name="homework>Homework</a>
+## <a name="homework">Homework</a>
 
 If everything has been done correctly, it should look something like this.
 
