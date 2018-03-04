@@ -15,9 +15,9 @@ The most powerful feature of nodes, however, is that they can have other nodes a
 
 A **Scene** is a collection of nodes arranged in a hierarchy. All Scenes begin with a single node- the root node- at the highest level, with all other nodes as children or descendants of the root node. For example, this is what a Pong game would look like as a scene:
 
-![pong](https://i.imgur.com/bbQv2qp.png)
+![pong](https://i.imgur.com/8P7C2yE.png)
 
-The relationships can be easily expressed by using "has a." That is, the **Main** node (which manages the game and all its state, such as score) "has a" ball and two paddles, and each game object "has a" sprite and a collision detector. Each collision detector also "has a" collision shape to test collisions with. This entire hierarchy is a scene, but we can break off any node- say, the **Ball** node for instance- and save it as its own separate scene.
+The relationships can be easily expressed by using "has a." That is, the **Main** node (which manages the game and all its state, such as score) "has a" ball and two paddles, and each game object "has a" sprite and a collision hitbox. This entire hierarchy is a scene, but we can break off any node- say, the **Ball** node for instance- and save it as its own separate scene.
 
 Now, what if you wanted to make something like Breakout? Would we need to make a node for every single block in the game? Of course not! You can create a scene to represent a block in the game, and then repeatedly **instance** it to populate your game world with blocks. This also makes editing a breeze- let's say you wanted each block to explode into particles when it gets hit. It's just a matter of editing the single Block scene, which will affect all of its constitutent instances.
 
