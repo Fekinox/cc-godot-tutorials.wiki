@@ -1,3 +1,4 @@
+[[Back to main|Lesson-1:-Scenes,-Nodes,-Sprites,-Labels]]
 ### Table of Contents
 * [Homework](#homework)
 * [Challenges](#challenges)
