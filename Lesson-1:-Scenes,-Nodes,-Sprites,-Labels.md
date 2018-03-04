@@ -104,3 +104,5 @@ Not much for this one. Follow along with the tutorial and post a screenshot of t
 * Select the sprite, and look under the Node2D > Transform tab. Mess around with the properties there, and see what effects they have on the sprite.
 * Using the properties of Label, try finding a way to create word-wrapped text.
 * In the scene editor, drag the Label node onto the Sprite node so that the Label is a child of the Sprite. Observe what happens when you move the Sprite around, and explain why this is so.
+
+Solutions and explanations for the homework and challenges are shown [here.](https://github.com/Fekinox/cc-godot-tutorials/wiki/Lesson-1-Homework-and-Challenges)
