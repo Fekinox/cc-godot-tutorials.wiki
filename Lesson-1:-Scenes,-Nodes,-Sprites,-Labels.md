@@ -1,4 +1,3 @@
-# Lesson 1
 ### Table of Contents
 * [Scenes and Nodes](#scenes)
 * [Creating Nodes](#create)
