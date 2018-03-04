@@ -92,7 +92,7 @@ Under "Main Scene," click on the folder on the right to open the filesystem brow
 
 With that out of the way, let's run our project. Click the Play button at the top of the window, or press F5, to run our project. It should look something like this, if everything has worked fine.
 
-![finished](https://i.imgur.com/qjCzMpd.png)
+![finished](https://i.imgur.com/oSYMpif.png)
 
 ## <a name="homework">Homework</a>
 
