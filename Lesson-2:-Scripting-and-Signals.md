@@ -48,7 +48,7 @@ Tada! That's our first Godot script complete!
 
 Sometimes, when an event happens in a game- for instance, clicking a button in a menu- we want to notify other elements in the game. One method of such communication is **signals.** Signals are messages broadcast by nodes to all objects. Nodes can *connect* functions to signals, executing them whenever they receive the signal. Signals can also carry additional arguments that they can pass to functions connected to themselves.
 
-For this lesson, [download the Lesson 2 folder](https://mega.nz/#F!3l0nGD4J!_hXEfJUaLFRvPzdYAKuyaA)- it contains the Godot project we'll be working in for this.
+For this lesson, [download the Lesson 2 folder](https://mega.nz/#!D5t1GR5K!CEaSI5Wlm8Jz3tXJRB6EewL3hHKGrvp8DslWh7DP9JM)- it contains the Godot project we'll be working in for this.
 
 This template starts us off with a small panel containing a textbox and a button beneath it. We want to make the text change once we click on the button.
 
