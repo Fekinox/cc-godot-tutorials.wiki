@@ -29,7 +29,7 @@ Doing so will bring up a dialog menu, but we don't need to check anything there,
 
 It's here that we can begin writing our script. To start, let's just insert this bit of code into the editor:
 
-![snippet](https://i.imgur.com/0j7jfc9.png)
+![snippet](https://i.imgur.com/50AU6yR.png)
 
 Let's break down each bit of the code here.
 
@@ -78,5 +78,5 @@ Using the Lesson 2 template provided, create a scene where clicking the button i
 
 ## <a name="Challenges">Challenges</a>
 
-* Duplicate the button, keeping it within the HBoxContainer (just for aesthetics) Rig the second button to decrement the counter.
-* Once the counter reaches a certain amount, change the text of the buttons. I've left a hint in the comments of the label's script, so don't forget to read there.
+* Duplicate the button, keeping it within the HBoxContainer. Rig the second button to decrement the counter.
+* Once the counter reaches a certain amount, change the text of the buttons. I've left a hint in the comments of the label's script, so don't forget to check there.
