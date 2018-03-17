@@ -31,6 +31,7 @@ It's here that we can begin writing our script. To start, let's just insert this
     extends Label
 
     func _ready():
+        randomize()
         text = "Random number: %d" % (randi()%101+1)
 
 Let's break down each bit of the code here.
