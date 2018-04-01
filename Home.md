@@ -4,3 +4,8 @@ These tutorials will be updated on a weekly schedule, hopefully.
 
 * [[Lesson 1: Scenes, Nodes, Sprites, Labels|Lesson-1:-Scenes,-Nodes,-Sprites,-Labels]] ([[Homework and Challenges|Lesson-1-Homework-and-Challenges]])
 * [[Lesson 2: Scripting and Signals|Lesson-2:-Scripting-and-Signals]]
+* [[Lesson 3: Movement, Input Handling, Timers|Lesson-3:-Movement,-Input-Handling,-Timers]]
+* [[Lesson 4: Node and Scene Manipulation, Scene Singletons, Collision Detection|Lesson-4:-Node-and-Scene-Manipulation,-Scene-Singletons,-Collision-Detection]]
+
+Miscellaneous resources:
+* [[Vector Mathematics|Vector-Mathematics]]
