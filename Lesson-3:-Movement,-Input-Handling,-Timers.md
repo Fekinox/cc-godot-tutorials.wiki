@@ -3,7 +3,7 @@
 * [Movement](#movement)
 * [Input Handling](#input)
 * [Input Map](#map)
-* [Mouse Input](#mouseinput)
+* [Mouse Input](#inputevent)
 * [Timers](#timers)
 * [Homework](#homework)
 * [Challenges](#challenges)
@@ -65,13 +65,13 @@ We're going to use a brand new function: `_process().` Consider this the 'game l
 
 There is another processing function you can use, `_physics_process()`. This function is called before the Godot engine *processes physics,* and it is called at fixed time intervals (by default, 60 times a second) This is more useful for things that must be run before physics is computed, such as controlling the character.
 
-For now, let's just stick with our `_process()` function. Let's say we want our sprite to move at a velocity of 50 pixels per second to the right. That can be accomplished easily by modifying the `position` property of the sprite. The velocity is a *vector* quantity, that is, it has a magnitude of 50 and it is pointing rightward. So we can pretty nicely represent that as `Vector(50, 0)`. Then all we have to do is add that `Vector(50, 0)` to the position of the sprite and we're done, right?
+For now, let's just stick with our `_physics_process()` function. Let's say we want our sprite to move at a velocity of 50 pixels per second to the right. That can be accomplished easily by modifying the `position` property of the sprite. The velocity is a *vector* quantity, that is, it has a magnitude of 50 and it is pointing rightward. So we can pretty nicely represent that as `Vector(50, 0)`. Then all we have to do is add that `Vector(50, 0)` to the position of the sprite and we're done, right?
 
 ![firstmistake](https://i.imgur.com/jys1BBf.png)
 
 ...nope! Something clearly went wrong- instead of smoothly scrolling across the screen, the sprite instantly jets out of sight. What did we do wrong here?
 
-Remember that the `_process()` function is called several times per second. Instead of moving the sprite 50 pixels every second, it's moving the sprite  pushing it out of sight in a fraction of a second. This is where the `delta` variable must be used: it allows us to get the *actual* distance the sprite travels in the time elapsed by multiplying it by the velocity. Velocity times time equals distance traveled, in other terms.
+Remember that the `_physics_process()` and `_process()` functions are called up to sixty times *per second.* We obviously didn't intend for our sprite to move 50 pixels every single frame, so this is where we'll have to bring in the `delta` argument. We want to move at 50 pixels per second, and so we must multiply it by the length of time elapsed to get the true displacement, which we can then add normally.
 
 ![muchbetter](https://i.imgur.com/IXafJRN.png)
 
@@ -81,7 +81,7 @@ What if we wanted the sprite to move in an arbitrary direction? That can be done
 
 ![rotation](https://i.imgur.com/ZGfu3HF.png)
 
-Now what about making our sprite gradually accelerate at 20 pixels per second squared? For that we'll need to add some variables: `accel` for the magnitude of the acceleration, and a `vel` vector to determine the speed. Acceleration is a vector just like velocity, and if we multiply it by the elapsed time, we can find the change in velocity over that interval of time. We can then add that to the velocity vector to obtain a new velocity, which we can then multiply by time and add to the position.
+Now, how about giving our sprite a gradual acceleraton of 100 p/s^2? For that we'll need to add some variables: `accel` for the magnitude of the acceleration, and a `vel` vector to determine the velocity. Acceleration is a vector just like velocity, and if we multiply it by the elapsed time, we can find the change in velocity over that interval of time. We can then add that to the velocity vector to obtain a new velocity, which we can then multiply by time and add to the position.
 
 Do note that I declare the acceleration vector slightly differently. Instead of starting with `Vector2(x, y)`, I instead take some unit vector pointing in the direction I want, and multiply that by the magnitude of acceleration to get a new vector. This alternate method of declaring vectors can be pretty handy in certain cases.
 
@@ -135,21 +135,41 @@ What do we do with these actions? Well, instead of using `Input.is_key_pressed()
 
 The nice thing about using actions is that we can use a couple unique functions for them: `is_action_just_pressed()` and `is_action_just_released()`. These functions return true in the *exact frame* that a key is pressed or released, and are false otherwise. Let's say you want to map the escape key to open and close the pause menu- if we use `is_action_pressed()`, we have to press escape for no longer than a *sixtieth of a second* or the pause menu will be opened and closed multiple times in a single frame. But using `is_action_just_pressed` will only return true on the frame that counts. `is_action_pressed()` is a bit of a misleading name- think of it as `is_action_held()`.
 
-## <a name="mouseinput">Mouse Input</a>
+## <a name="inputevent">Input Events and Mouse Input</a>
 
-What about dealing with mouse input? Let's say we want our sprite to snap to our mouse cursor. For that, we'll use a more convenient method of dealing with those events- the `_input(event)` function. For a basic explanation, events comprise input actions like mouse movement, key presses, and screen dragging/resizing, and the Godot engine passes these events through the engine until they can be handled by something, usually `_input()` or Control-class nodes (such as buttons).
+An alternate method of input detection makes use of the `_input(event)` function that all Nodes inherit. `_input(event)` processes *events,* single input operations like moving the mouse, pressing a key or a joystick, or triggering some action. Events are propagated throughout the entire scene hierarchy of a game until they find a node that can handle them, after which they won't propagate any further.
 
-As said, events come in various types, each storing different types of information. `InputEventKey`s for instance store a scancode, `InputEventMouseMotion`s store the absolute and relative position and speed of the mouse, and `InputEventActions` store the name of the action called. Checking for the type of the event is very simple, we just ask if it is equal to the type of event we want.
+Typical event processing code looks like so:
 
-![typecheck](https://i.imgur.com/Sn5epPC.png)
+![eventcode](https://i.imgur.com/xeR8Qdh.png)
 
-(Oh yeah, `is` is equivalent to `==`. Likewise `and` `or` and `not` are the same as `&&` `||` and `!` respectively.)
+(`is` is just a fancy keyword for `==`. Likewise `and`, `or`, and `not` are all English versions of `&&`, `||`, and `!`, respectively.)
 
-So, how do we snap the sprite to the cursor? Because the event we're searching for is a MouseMotion event, we can simply extract the `position` element from the event and then set the position equal to that.
+Any given event is processed in this order:
+* The event is first given to the 'root' node, the Viewport. As it doesn't do anything on its own, it passes the event onto its children
+* First, it is sent to any node that has `_input(ev)` defined, and has not disabled input processing via `set_process_input()`.
+* Then, it is sent to the GUI (Control nodes, which include buttons, panels, labels, and menus) and the engine will check what Control nodes can react to it.
+* If the GUI hasn't consumed the event, then it is sent to any node that has `_unhandled_input()` defined. This is handy for gameplay events that need to be intercepted by the GUI.
+* If no object has consumed the event and a 3D Camera is assigned to the viewport, then it will cast a ray into the world from the camera, calling the `_input_event()` function on all CollisionObjects intersected by the ray.
+* Finally, once it has passed through every node in the Viewport's hierarchy, it is passed on to the next Viewport, otherwise it is ignored.
 
-![snap1](https://i.imgur.com/A5h0jQQ.png)
+More of this will be relevant in later lessons, so if it's too much to bear, then don't worry.
 
-This works okay for our purposes. An alternative way we can find the mouse position outside of `_input` is via the viewport, by doing `get_viewport().get_mouse_position()`. This I find a bit more convenient to use, although both forms of input checking are equally viable.
+Anyway, let's use events to make our sprite snap to our mouse cursor. The type of event we want is an `InputEventMouse.` The only property we're really looking for is the position of the mouse cursor. We can access the position of the cursor by extracting its position property (`event.position`) and then setting the sprite's position equal to that.
+
+![mouseinput](https://i.imgur.com/HbhWt5T.png)
+
+Quick tip: an alternate way to obtain the mouse position without the use of events is by asking the Viewport directly, by doing `get_viewport().get_mouse_position()`.
+
+What about only moving the sprite to the cursor once we click, without dragging? We'll need a bit more information, so let's change our `InputEventMouse` to an `InputEventMouseButton.` We want to check if the mouse button is the left button, so we check for it by testing its `button_index` property:
+
+![button_index](https://i.imgur.com/eqNb3Y8.png)
+
+Now, to check whether the mouse event is a repeated one (caused by, for example, holding the mouse button down) we'll need a couple variables: `is_pressed` to keep track of the pressed state and `echo` to determine whether the left mouse button was pressed in a previous event. `echo` should only be true if the current press state is the same as the event's, and false otherwise- we can represent this by checking if the events are equal. `is_pressed` is then just set equal to `e.pressed.` Now, to check for mouse click events without echo, we can again combine the expressions into one using `and`.
+
+![echocheck](https://i.imgur.com/oYh8Vmn.png)
+
+Whether you prefer this method of input checking over using `Input` functions is entirely up to you.
 
 ## <a name="timers">Timers</a>
 
@@ -179,7 +199,7 @@ Timers also come with some other neat features:
 * The timer's wait time (in seconds) can be modified.
 * The timer can use either idle processing or physics processing to track time.
 
-This is what makes Godot very powerful- we can easily encapsulate patterns in game development within nodes, which we can then easily reason with and manipulate. It's a lot easier to work with collections of atomic, distinct nodes than one monstrous monolith of a node that handles everything.
+This is what makes Godot very powerful- we can easily encapsulate patterns in game development within nodes, which we can then easily reason with and manipulate. It's a lot easier to work with collections of atomic, distinct nodes than one huge monolith of a node that handles everything.
 
 ## <a name="homework">Homework</a>
 Create a scene with a single sprite in which you can do the following:
@@ -187,9 +207,9 @@ Create a scene with a single sprite in which you can do the following:
 * Rotate the sprite using Q and E. You should know the property you need to manipulate- if you don't know, find it in the Inspector.
 
 ## <a name="challenges">Challenges</a>
-* Create a scene where a sprite moves in a circle around the center of the screen. Some hints: use `get_viewport_rect().size()` to get the size of the viewport. The coordinates of a point on a circle (in Godot's funky maths system) are equal to (sin(angle), cos(angle)).
+* Create a scene where a sprite moves in a circle around the center of the screen. Some hints: use `get_viewport_rect().size/2` to get the center of the screen. The coordinates of a point on a circle (in Godot's funky maths system) are equal to (sin(angle), cos(angle)).
 * Create a scene just like the homework, but with tank controls instead. That is, use A and D to rotate the sprite, W to move forward, and S to go backward.
 * Create a scene where a sprite slowly, ever so slowly, creeps towards your mouse cursor...
-* Instead of the smooth movements in the examples above, let's try a bit more janky movement. Create a scene where a sprite moves around in a square grid. Timers or `is_action_just_pressed()` will be massively helpful here.
+* Instead of the smooth movements in the examples above, let's try a bit more janky movement. Create a scene where a sprite moves around in a square grid. `is_action_just_pressed()` will be most helpful here.
 
 Next lesson, we will cover collision detection, raycasting, reacting to collisions, and the three types of collision hitboxes: Areas, StaticBodies, and KinematicBodies!
