@@ -5,7 +5,7 @@
 * [Homework](#homework)
 * [Challenges](#challenges)
 
-## <a name="scenes">Scenes and Nodes</a>
+# <a name="scenes">Scenes and Nodes</a>
 
 Let's begin by briefly going over how the Godot engine works.
 
@@ -26,7 +26,6 @@ If this is a lot to take in, don't worry. We will dive deeper into each of these
 ## <a name="create">Creating Nodes</a>
 
 With all that technical and theoretical stuff out of the way, let's put this into practice!
-
 We're going to mainly use the 2D editor for these tutorials, mainly because it's far less complex than 3D.
 
 From a new project, create a node by clicking on the plus sign in the Scene window, or pressing Ctrl A.
@@ -37,7 +36,7 @@ First, we want to create a **Main** node to hold our objects. The node doesn't h
 
 ![newnode](https://i.imgur.com/zA8cwZX.png)
 
-### Label
+## Label
 
 You can't really get much more plain than a **Label.** A Label simply displays some text on the screen.
 
@@ -55,7 +54,7 @@ Now with our Label selected, we must change its properties so that it can actual
 
 You can click on the text in the viewport and drag it around wherever you'd like.
 
-### Sprite
+## Sprite
 
 Let's create another visual object. Select the Main node, and create a new **Sprite.** Sprite is under the Node2D category.
 
@@ -75,7 +74,7 @@ If everything went according to plan, then our new sprite should appear at the s
 
 And, like the Label, we can move it around inside the scene.
 
-## <a name="save">Saving the Scene</a>
+# <a name="save">Saving the Scene</a>
 
 Now we're ready to save the scene. Press Ctrl S to open the save dialog.
 
@@ -95,11 +94,11 @@ With that out of the way, let's run our project. Click the Play button at the to
 
 That's all! Next tutorial we will start to add some interactivity to our games, and begin to work with Godot scripting.
 
-## <a name="homework">Homework</a>
+# <a name="homework">Homework</a>
 
 Not much for this one. Follow along with the tutorial and post a screenshot of the finished work.
 
-## <a name="challenges">Challenges</a>
+# <a name="challenges">Challenges</a>
 
 * Select the sprite, and look under the Node2D > Transform tab. Mess around with the properties there, and see what effects they have on the sprite.
 * Using the properties of Label, try finding a way to create word-wrapped text.
