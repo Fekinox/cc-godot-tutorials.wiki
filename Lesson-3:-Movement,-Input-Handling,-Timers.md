@@ -1,5 +1,4 @@
 ### Table of Contents
-* [Mathematics review](#math)
 * [Movement](#movement)
 * [Input Handling](#input)
 * [Input Map](#map)
@@ -8,58 +7,11 @@
 * [Homework](#homework)
 * [Challenges](#challenges)
 
-## <a name="math">Mathematics Review</a>
-Before we dive into movement and input, let's do a brief review of some math concepts. If you feel you know this stuff, feel free to skip on ahead to [the next section.](#movement)
-
-### Vectors
-A **vector** in this context is a mathematical object with a magnitude and a direction. Vectors are used extensively in Godot  to represent various things. For example, the position of an element in 2D space is usually described in terms of two coordinates: a horizontal axis (x) and a vertical axis (y). We can store this information as a vector `Vector2(x, y)` that represents the point's distance from the origin point, (0, 0). (Remember, up is usually *negative* when working with computer graphics!) 
-
-![vector](https://i.imgur.com/MB8B0dz.png)
-
-Vectors can represent more than just positions: they can be used to define directions, distances, planes, and motion.
-
-### Basic vector operations
-Vectors are usually described in terms of their components- that is, the length in the x-axis and the height in the y-axis- but it may also be convenient to describe them in terms of a magnitude and a direction. It's fairly trivial to go back and forth between the two:
-
-**Magnitude & Direction -> Components**
-* x-component: `length * cos(angle)`
-* y-component: `length * sin(angle)`
-
-**Components -> Magnitude & Direction**
-* Magnitude: `sqrt(x*x + y*y)`
-* Angle: `atan(y/x)` or `atan2(y/x)`
-
-About angles for a moment. Angles in Godot are expressed in terms of radians: the ratio of the arc that an angle subtends to the circumference of the circle. One radian is equal to 180/pi degrees, or approximately 57.296. Godot allows easy transfer to and from radians with the `deg2rad()` and `rad2deg()` functions.
-
-![radiandefinition](https://i.imgur.com/rL89NRw.png)
-
-Vectors can be added together by simply adding their components. Graphically, think of this as connecting the vectors from tail to tip. Note how A + B is the same as B + A.
-
-![addition](https://i.imgur.com/QOKn06P.png)
-
-Vectors can be scaled uniformly by multiplying them by a scalar value (in other words, a not-vector)
-
-![scaling](https://i.imgur.com/8Id0nBQ.png)
-
-Vectors can also be subtracted from each other. This allows for a neat trick to find the vector from point A to point B: simply subtract vector B from vector A.
-
-![subtraction](https://i.imgur.com/JHuSfCY.png)
-
-Often, we will work with unit vectors. Unit vectors are simply vectors with a magnitude of 1, and they're used to represent some arbitrary direction in space. We can convert any vector into a unit vector with the same direction by simply dividing it by its magnitude. This process is called **normalization.**
-
-A list of utilities Godot provides for working with vectors:
-* `vector.x` returns the x-component of a vector.
-* `vector.y` returns the y-component of a vector.
-* `vector.length()` returns the magnitude of a vector. 
-* `vector.angle()` returns the angle of the vector in radians. For those with some programming experience, do note that this differs from the `atan2(y,x)` function in many programming languages. `atan2()` returns the *counterclockwise* angle between the vector and the reference vector (1, 0), whereas Godot's `vector.angle()` returns the *clockwise* angle between the vector and the reference (0, 1).
-* `vector.angle_to(vec)` returns the angle in radians between two vectors.
-* `vector.normalized()` returns the vector normalized.
-* `vector.rotated(angle)` returns the vector rotated clockwise by an angle (in radians)
-More vector stuff will probably be tossed in a separate addendum, which will be referred to in later lessons.
-
-## <a name="Movement">Movement</a>
+# <a name="Movement">Movement</a>
 
 Now let's work with movement! Create a fresh project, add a Sprite, and attach a script to it.
+
+If you don't feel confident with vector mathematics, please read up on all the stuff under the "Basic vector math" section [here.](../Vector-Mathematics)
 
 We're going to use a brand new function: `_process().` Consider this the 'game loop' function: it is run every time a *frame is drawn,* and the `delta` argument in the function is the time elapsed (in seconds) since the previous call to `_process()`. This ensures that the speed of the game remains consistent, even on lower-end computers that struggle to maintain a high FPS- the `delta` argument just increases to compensate.
 
@@ -87,7 +39,7 @@ Do note that I declare the acceleration vector slightly differently. Instead of 
 
 ![acceleration](https://i.imgur.com/3yonT7g.png)
 
-## <a name="input">Input</a>
+# <a name="input">Input</a>
 
 Well, that's boring. Three lessons in and the most interactivity we have learned is clicking on some buttons. What gives? It's about time we learn about how to make our game react to our keyboard input.
 
@@ -111,7 +63,7 @@ With these values, we can then declare a Vector2 to represent the input directio
 
 Why the `.normalized()`? It's just to ensure that the magnitude of the direction vector remains the same. If, say, right and down were held at the same time, the magnitude of the vector would increase by a factor of 1.41421... which is no good!
 
-## <a name="map">Input Mapping</a>
+# <a name="map">Input Mapping</a>
 
 Movement using the arrow keys is nice, but what if we *also* wanted to move using W, A, S, and D? We can do that by using the Boolean or (||) to combine the results of two input checks.
 
@@ -135,7 +87,7 @@ What do we do with these actions? Well, instead of using `Input.is_key_pressed()
 
 The nice thing about using actions is that we can use a couple unique functions for them: `is_action_just_pressed()` and `is_action_just_released()`. These functions return true in the *exact frame* that a key is pressed or released, and are false otherwise. Let's say you want to map the escape key to open and close the pause menu- if we use `is_action_pressed()`, we have to press escape for no longer than a *sixtieth of a second* or the pause menu will be opened and closed multiple times in a single frame. But using `is_action_just_pressed` will only return true on the frame that counts. `is_action_pressed()` is a bit of a misleading name- think of it as `is_action_held()`.
 
-## <a name="inputevent">Input Events and Mouse Input</a>
+# <a name="inputevent">Input Events and Mouse Input</a>
 
 An alternate method of input detection makes use of the `_input(event)` function that all Nodes inherit. `_input(event)` processes *events,* single input operations like moving the mouse, pressing a key or a joystick, or triggering some action. Events are propagated throughout the entire scene hierarchy of a game until they find a node that can handle them, after which they won't propagate any further.
 
@@ -171,7 +123,7 @@ Now, to check whether the mouse event is a repeated one (caused by, for example,
 
 Whether you prefer this method of input checking over using `Input` functions is entirely up to you.
 
-## <a name="timers">Timers</a>
+# <a name="timers">Timers</a>
 
 Let's veer off course a bit to examine how nodes can easily abstract away repeated patterns in programming.
 
@@ -201,15 +153,16 @@ Timers also come with some other neat features:
 
 This is what makes Godot very powerful- we can easily encapsulate patterns in game development within nodes, which we can then easily reason with and manipulate. It's a lot easier to work with collections of atomic, distinct nodes than one huge monolith of a node that handles everything.
 
-## <a name="homework">Homework</a>
+# <a name="homework">Homework</a>
+
 Create a scene with a single sprite in which you can do the following:
 * Move the sprite around using W, A, S, and D. Make sure diagonal movement is not faster than lateral movement!
 * Rotate the sprite using Q and E. You should know the property you need to manipulate- if you don't know, find it in the Inspector.
 
-## <a name="challenges">Challenges</a>
+# <a name="challenges">Challenges</a>
 * Create a scene where a sprite moves in a circle around the center of the screen. Some hints: use `get_viewport_rect().size/2` to get the center of the screen. The coordinates of a point on a circle (in Godot's funky maths system) are equal to (sin(angle), cos(angle)).
 * Create a scene just like the homework, but with tank controls instead. That is, use A and D to rotate the sprite, W to move forward, and S to go backward.
 * Create a scene where a sprite slowly, ever so slowly, creeps towards your mouse cursor...
 * Instead of the smooth movements in the examples above, let's try a bit more janky movement. Create a scene where a sprite moves around in a square grid. `is_action_just_pressed()` will be most helpful here.
 
-Next lesson, we will cover collision detection, raycasting, reacting to collisions, and the three types of collision hitboxes: Areas, StaticBodies, and KinematicBodies!
+Next lesson, we will cover node and scene manipulation, scene singletons, collision detection using the three types of collision detectors (Area, StaticBody, and KinematicBody) and ray casting.
