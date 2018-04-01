@@ -5,7 +5,7 @@
 * [Homework](#homework)
 * [Challenges](#challenges)
 
-## <a name="scripting">Scripting</a>
+# <a name="scripting">Scripting</a>
 
 Now arranging complex node hierarchies is all nice, but what good are they if those nodes don't do anything? This is where **scripts** come into play. Scripts allow our nodes to interact with the game world, respond to player input, move around, etc.
 
@@ -15,7 +15,7 @@ Before we start, it's highly recommended to have the [GDScript reference](http:/
 
 ![reference](https://i.imgur.com/al8JVrv.png)
 
-## <a name="first">Our first script</a>
+# <a name="first">Our first script</a>
 
 To ease ourselves into this, let's create a script that makes a text label display a random number each time we load the scene.
 
@@ -44,7 +44,7 @@ Now, if we save the scene and execute it, it should display a random number:
 
 Tada! That's our first Godot script complete!
 
-## <a name="signals">Signals</a>
+# <a name="signals">Signals</a>
 
 Sometimes, when an event happens in a game- for instance, clicking a button in a menu- we want to notify other elements in the game. One method of such communication is **signals.** Signals are messages broadcast by nodes to all objects. Nodes can *connect* functions to signals, executing them whenever they receive the signal. Signals can also carry additional arguments that they can pass to functions connected to themselves.
 
@@ -72,11 +72,11 @@ This is the function that is connected to the button's signal. We want the text 
 
 In the next lesson, we will start moving our elements around and working with vectors, and taking in input from the keyboard.
 
-## <a name="Homework">Homework</a>
+# <a name="Homework">Homework</a>
 
 Using the Lesson 2 template provided, create a scene where clicking the button increments a counter starting at zero. You'll want to use a variable for this.
 
-## <a name="Challenges">Challenges</a>
+# <a name="Challenges">Challenges</a>
 
 * Duplicate the button, keeping it within the HBoxContainer. Rig the second button to decrement the counter.
 * Once the counter reaches a certain amount, change the text of the buttons. I've left a hint in the comments of the label's script, so don't forget to check there.
