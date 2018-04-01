@@ -95,7 +95,7 @@ Typical event processing code looks like so:
 
 ![eventcode](https://i.imgur.com/xeR8Qdh.png)
 
-(`is` is just a fancy keyword for `==`. Likewise `and`, `or`, and `not` are all English versions of `&&`, `||`, and `!`, respectively.)
+(`is` asks whether the object is a class or subclass of a given class. It is **NOT** to be confused with Boolean equality `==`.)
 
 Any given event is processed in this order:
 * The event is first given to the 'root' node, the Viewport. As it doesn't do anything on its own, it passes the event onto its children
