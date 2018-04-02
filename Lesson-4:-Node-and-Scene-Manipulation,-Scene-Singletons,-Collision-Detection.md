@@ -1,27 +1,23 @@
 ### Table of Contents
 * [Node and Scene Manipulation](#nasm)
   * [Referencing Nodes](#references)
-    * [Remote Hierarchy](#remote)
   * [Creating Nodes](#nodecreation)
   * [Instancing Scenes](#instancing)
 * [Scene Singletons](#ss)
   * [Scene Switcher](#sceneswitch)
   * [Global Data](#global)
-* [Collision Detection](#collision)
-  * [General](#general)
-  * [Area2D](#area)
-  * [KinematicBody2D](#kinematic)
-  * [StaticBody2D](#static)
-  * [Raycasting](#raycasting)
-  * [Collision Masks](#collisionmask)
 * [Homework](#homework)
 * [Challenges](#challenges)
+
+Please download the Lesson 4 pack from [here.](
+https://mega.nz/#!74VQRDyQ!ftrjUjO7KSPCaPNdVM5Atc8Ph4DvmeQyMkm8AQX4yZ8
+) It contains the projects that will be used in this lesson.
 
 # <a name="nasm">Node and Scene Manipulation</a>
 
 ## <a name="references">Referencing Nodes</a>
 
-Signals work well when a node doesn't care who its message is directed to, but often times using signals can be fairly... clunky. Thankfully, Godot spares you from having to declare signals everywhere by allowing us to simply grab nodes by reference and access them directly. This is done via the `get_node()` command.
+Signals work well when a node doesn't know or care who its message is directed to, but often times using signals can be fairly... clunky. Thankfully, Godot spares you from having to declare signals everywhere by allowing us to simply grab nodes by reference and access them directly. This is done via the `get_node()` command.
 
 `get_node()` can accept either a relative path (starting from the node calling the script) or an absolute path (based from the 'root' node aka the Viewport) depending on what argument you give it.
 
@@ -51,7 +47,7 @@ Now, how do we use this timer to help with our logic? Well, we want the timer to
 
 Run the scene, and it should provide the desired results: the sprite can move around in a square grid.
 
-## <a name="nodecreation>Creating Nodes</a>
+## <a name="nodecreation">Creating Nodes</a>
 
 Sometimes, it may be more convenient to create nodes manually than to add them as children in the scene editor. Let's go back to our timer example, but instead of using an already declared timer, we'll use our own:
 
@@ -71,11 +67,8 @@ With all this, run the scene, and it should have the same results as before.
 
 Now, manual creation and editing of nodes works for dead simple nodes with minimal properties, like labels and timers. But, if you remember all the way back to the first lesson, I went on and on about how *scenes* were such a wonderful organizational tool, and how we can use them to save us the hassle of managing each individual node on our own. Now that we're ready, let's dive into instancing scenes.
 
-Don't forget to pick up the Lesson 4-1 folder from [here.](link)
-
 ### Instancing in the Editor
-
-Once you open the Lesson 4-1 folder, you should find two scenes- a barebones Main scene and a Sprite scene that contains a sprite. If we right click the Main node in the Main scene, we have an option to instance a child scene:
+Once you open the Lesson 4-1 project, you should find two scenes- a barebones Main scene and a Sprite scene that contains a sprite. If we right click the Main node in the Main scene, we have an option to instance a child scene:
 
 ![instance1](https://i.imgur.com/ox6pa1t.png)
 
@@ -155,13 +148,11 @@ Although Godot's scene system is very nice at splitting massive projects up into
 
 Scene singletons are nothing new- you've actually used a couple of Godot's default singletons at this point, `Input` (for input detection) and `ResourceLoader` (for loading resources) We're going to make our own custom singletons to handle changing scenes, and managing game data.
 
-Download Lesson 4-2 over [here.]()
-
 ## <a name="sceneswitch">Scene Switcher</a>
 
-Let's start with the most common use case for AutoLoad: a scene switcher. In Lesson 4-2, we have two scenes, each with a button that is intended to take the user to the other scene, using some function, `change_scene().`
+Let's start with the most common use case for AutoLoad: a scene switcher. In the Lesson 4-2 project, we have two scenes, each with a button that is intended to take the user to the other scene, using some function, `change_scene().`
 
-Well, actually, the SceneTree singleton *does* come with its own `change_scene()` function, but if we wanted to implement more complicated behavior when changing screens (for example, a loading screen) it isn't enough.
+Well, actually, the SceneTree singleton *does* come with its own `change_scene()` function, which can work in this incredibly simple scenario. If we wanted to implement more complicated behavior when changing screens, however (such as a loading screen), it isn't enough.
 
 That aside, we want to start by creating a new script as a *resource.* This can be done by clicking the button in the Inspector:
 
@@ -215,6 +206,10 @@ Use the Lesson 4-1 template to generate a 9x9 grid of sprites in the center of t
 * `range(min, max) = [min, min+1, min+2, ... max-1]`
 * `for i in [list]` runs the following block of code on each element in list, bound to the name `i`.
 
-# <a name="challenges>Challenges</a>
+Also, don't forget to read up on the [vector mathematics](../Vector-Mathematics) section. It will save a bunch of explanation once we get to collision detection.
+
+# <a name="challenges">Challenges</a>
 
 TBD.
+
+Next lesson will cover collision detection in detail, with the three types of colliding bodies (Area, StaticBody, KinematicBody) and raycasting.
