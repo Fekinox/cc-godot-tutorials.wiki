@@ -68,6 +68,7 @@ With all this, run the scene, and it should have the same results as before.
 Now, manual creation and editing of nodes works for dead simple nodes with minimal properties, like labels and timers. But, if you remember all the way back to the first lesson, I went on and on about how *scenes* were such a wonderful organizational tool, and how we can use them to save us the hassle of managing each individual node on our own. Now that we're ready, let's dive into instancing scenes.
 
 ### Instancing in the Editor
+
 Once you open the Lesson 4-1 project, you should find two scenes- a barebones Main scene and a Sprite scene that contains a sprite. If we right click the Main node in the Main scene, we have an option to instance a child scene:
 
 ![instance1](https://i.imgur.com/ox6pa1t.png)
@@ -80,7 +81,7 @@ You may notice that the instanced sprites have a little clapperboard next to the
 
 Clicking on it will open the instance's scene in the menu.
 
-Now, here's where sprites get interesting. Let's modify our sprite a little bit:
+Now, here's where instances get interesting. Let's modify our sprite a little bit:
 
 ![actually a lot](https://i.imgur.com/IwWZdHe.png)
 
